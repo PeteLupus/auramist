@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms &amp; Conditions — AuraMist Luxury Fragrance</title>
+  <meta name="description" content="Terms & Conditions, Refund Policy, and Usage Instructions for AuraMist luxury perfume vending machines.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg-light: #FAF7F2;
+      --bg-champagne: #F5EDD8;
+      --accent-gold: #C9A84C;
+      --deep: #0A0A0A;
+      --text-dark: #1A1A1A;
+      --text-light: #FAF7F2;
+      --glass-border: rgba(201, 168, 76, 0.2);
+      --font-heading: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: 400;
+      color: var(--text-dark);
+      background: var(--bg-light);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ── NAVIGATION ── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(250, 247, 242, 0.92);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 rgba(201, 168, 76, 0.15);
+    }
+    .nav-logo img {
+      height: 56px;
+      width: auto;
+      mix-blend-mode: multiply;
+    }
+    .nav-link {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text-dark);
+      transition: color 0.3s ease;
+    }
+    .nav-link:hover { color: var(--accent-gold); }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      padding: 8.5rem 2rem 3.5rem;
+      text-align: center;
+      background: var(--deep);
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 500px 300px at 30% 60%, rgba(201, 168, 76, 0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 400px 250px at 70% 40%, rgba(201, 168, 76, 0.04) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    /* Watermark logo */
+    .page-header::after {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: url('assets/logo-primary.png') center / contain no-repeat;
+      opacity: 0.04;
+      pointer-events: none;
+    }
+    .page-header-label {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+    .page-header h1 {
+      font-family: var(--font-heading);
+      font-weight: 300;
+      font-size: 52px;
+      color: var(--text-light);
+      margin-bottom: 0.85rem;
+      position: relative;
+      z-index: 1;
+    }
+    .page-header p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: rgba(250, 247, 242, 0.5);
+      position: relative;
+      z-index: 1;
+    }
+    .page-header .gold-line {
+      width: 50px;
+      height: 1px;
+      background: var(--accent-gold);
+      margin: 1.5rem auto 0;
+      opacity: 0.4;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── ANCHOR TAB STRIP ── */
+    .tab-strip {
+      position: sticky;
+      top: 72px;
+      z-index: 900;
+      background: rgba(250, 247, 242, 0.95);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tab-link {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text-dark);
+      opacity: 0.4;
+      padding: 7px 18px;
+      border-radius: 100px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.35s ease;
+    }
+    .tab-link:hover,
+    .tab-link.active {
+      opacity: 1;
+      color: var(--accent-gold);
+      border-color: rgba(201, 168, 76, 0.4);
+      background: rgba(201, 168, 76, 0.05);
+    }
+
+    /* ── CONTENT ── */
+    .content {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 3.5rem 2rem 6rem;
+      position: relative;
+    }
+    /* Sidebar gold accent line */
+    .content::before {
+      content: '';
+      position: absolute;
+      top: 3.5rem;
+      left: -1px;
+      bottom: 6rem;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, rgba(201, 168, 76, 0.2), rgba(201, 168, 76, 0.1), transparent);
+      pointer-events: none;
+    }
+    .legal-section {
+      margin-bottom: 4.5rem;
+      scroll-margin-top: 160px;
+    }
+    .legal-section h2 {
+      font-family: var(--font-heading);
+      font-weight: 400;
+      font-size: 36px;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+    .legal-section .section-line {
+      width: 40px;
+      height: 2px;
+      background: var(--accent-gold);
+      border-radius: 2px;
+      margin-bottom: 2rem;
+    }
+    .legal-section h3 {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin: 2.25rem 0 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .legal-section h3::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      opacity: 0.5;
+      flex-shrink: 0;
+    }
+    .legal-section p {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--text-dark);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .legal-section ul,
+    .legal-section ol {
+      margin: 0.5rem 0 1.25rem 1.5rem;
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: var(--text-dark);
+      line-height: 1.8;
+    }
+    .legal-section li {
+      margin-bottom: 0.35rem;
+      padding-left: 0.25rem;
+    }
+    .legal-section ol { list-style: decimal; }
+    .legal-section ul { list-style: none; }
+    .legal-section ul li::before {
+      content: '—';
+      color: var(--accent-gold);
+      font-weight: 400;
+      margin-right: 8px;
+      margin-left: -1.5rem;
+    }
+    .legal-section strong {
+      font-weight: 500;
+    }
+    .legal-section a {
+      color: var(--accent-gold);
+      text-decoration: none;
+      transition: opacity 0.3s ease;
+    }
+    .legal-section a:hover { opacity: 0.7; }
+
+    .contact-block {
+      background: var(--bg-champagne);
+      border: 1px solid rgba(201, 168, 76, 0.25);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-top: 1.25rem;
+      position: relative;
+    }
+    .contact-block::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 1.75rem;
+      width: 30px;
+      height: 2px;
+      background: var(--accent-gold);
+      border-radius: 2px;
+    }
+    .contact-block p {
+      margin-bottom: 0.4rem;
+      font-size: 0.88rem;
+    }
+    .contact-block p:last-child { margin-bottom: 0; }
+
+    /* ── BACK TO TOP ── */
+    .back-top {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 2rem 0;
+      text-align: center;
+    }
+    .back-top a {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      text-decoration: none;
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+    }
+    .back-top a:hover { opacity: 1; }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--deep);
+      padding: 3.5rem 2rem 2rem;
+      text-align: center;
+      border-top: 1px solid rgba(201, 168, 76, 0.1);
+    }
+    .footer-logo img {
+      height: 48px;
+      width: auto;
+      margin-bottom: 1.25rem;
+    }
+    .footer-abn {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: rgba(250, 247, 242, 0.3);
+      margin-bottom: 0.4rem;
+    }
+    .footer-email a {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: var(--accent-gold);
+      text-decoration: none;
+      transition: opacity 0.3s ease;
+    }
+    .footer-email a:hover { opacity: 0.7; }
+    .footer-links {
+      margin: 1.5rem 0;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: rgba(250, 247, 242, 0.5);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .footer-links a:hover { color: var(--accent-gold); }
+    .footer-note {
+      font-size: 0.72rem;
+      font-weight: 300;
+      color: rgba(250, 247, 242, 0.3);
+      max-width: 480px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.6;
+    }
+    .footer-divider {
+      width: 50px;
+      height: 1px;
+      background: var(--accent-gold);
+      margin: 0 auto 1.25rem;
+      opacity: 0.3;
+    }
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(250, 247, 242, 0.25);
+      font-weight: 300;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .page-header h1 { font-size: 40px; }
+      .legal-section h2 { font-size: 30px; }
+      .tab-strip { justify-content: flex-start; padding: 0.75rem; }
+      .content::before { display: none; }
+    }
+    @media (max-width: 480px) {
+      .nav { padding: 0.85rem 1.25rem; }
+      .nav-logo img { height: 38px; }
+      .page-header { padding: 7.5rem 1.5rem 2.5rem; }
+      .page-header h1 { font-size: 34px; }
+      .content { padding: 2.5rem 1.5rem 5rem; }
+      .legal-section h2 { font-size: 26px; }
+      .tab-strip { gap: 0.35rem; }
+      .tab-link { font-size: 0.63rem; padding: 5px 12px; }
+      .footer-links { flex-direction: column; gap: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ── -->
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">
+      <img src="assets/logo-primary.png" alt="AuraMist — Luxury Fragrance">
+    </a>
+    <a href="index.html" class="nav-link">Home</a>
+  </nav>
+
+  <!-- ── PAGE HEADER ── -->
+  <div class="page-header">
+    <div class="page-header-label">AuraMist · Legal</div>
+    <h1>Legal &amp; Usage</h1>
+    <p>Terms, policies, and instructions for AuraMist vending machines</p>
+    <div class="gold-line"></div>
+  </div>
+
+  <!-- ── TAB STRIP ── -->
+  <div class="tab-strip" id="tabStrip">
+    <a href="#terms" class="tab-link active">Terms &amp; Conditions</a>
+    <a href="#refund" class="tab-link">Refund Policy</a>
+    <a href="#instructions" class="tab-link">Refund Instructions</a>
+    <a href="#usage" class="tab-link">Usage Instructions</a>
+  </div>
+
+  <!-- ── CONTENT ── -->
+  <main class="content">
+
+    <!-- TERMS & CONDITIONS -->
+    <section class="legal-section reveal" id="terms">
+      <h2>Terms &amp; Conditions</h2>
+      <div class="section-line"></div>
+
+      <h3>1. Acceptance of Terms</h3>
+      <p>By using this vending machine and purchasing fragrance sprays, the customer acknowledges and agrees to these Terms &amp; Conditions. These Terms apply to all purchases made through the vending machine operated by AuraMist, ABN: 20 795 741 237 ("the Operator"). If you do not agree with these Terms, you should not use the machine.</p>
+
+      <h3>2. Product Use</h3>
+      <p>The vending machine dispenses small quantities of cosmetic fragrance designed for external use only. Customers agree to use the product responsibly and in accordance with normal cosmetic usage practices.</p>
+      <ul>
+        <li>Apply the fragrance externally on skin or clothing only.</li>
+        <li>Use the product only in the small quantities dispensed by the machine.</li>
+        <li>Customers must follow all instructions and warnings displayed on the machine and set out on the Terms &amp; Conditions page and the Usage Instructions page.</li>
+      </ul>
+
+      <h3>3. Safety Notice</h3>
+      <p>Customers must follow all safety instructions and warnings displayed on the machine and set out on the Terms &amp; Conditions page and the Usage Instructions page. Do not:</p>
+      <ul>
+        <li>Spray fragrance into the eyes</li>
+        <li>Ingest the product</li>
+        <li>Spray directly into the face</li>
+        <li>Misuse or tamper with the machine</li>
+      </ul>
+      <p>The product is for external use only. Customers with known allergies to fragrances, sensitivities, or skin conditions should not use the machine.</p>
+      <p>To the extent permitted by law, the Operator is not responsible for injury, irritation, loss, or damage resulting from misuse of the machine or failure to follow displayed safety instructions.</p>
+      <p>Nothing in these Terms &amp; Conditions excludes, restricts, or modifies any rights or remedies the customer may have under the Australian Consumer Law or any other applicable law.</p>
+
+      <h3>4. Automated Service</h3>
+      <p>The vending machine operates as an automated self-service system. The Operator takes reasonable steps to keep the machine functioning correctly, but occasional technical issues or interruptions may occur. These may include payment terminal issues, network outages, temporary technical faults, or power interruptions.</p>
+
+      <h3>5. Refunds and Consumer Rights</h3>
+      <p>Customers may be entitled to a refund or a replacement, or other remedy where required by the Australian Consumer Law. Refund requests may be made in situations such as:</p>
+      <ul>
+        <li>Payment being processed but no spray being dispensed</li>
+        <li>A confirmed machine malfunction</li>
+        <li>A payment terminal error</li>
+        <li>Another fault giving rise to rights under applicable consumer law</li>
+      </ul>
+      <p>Customers requesting assistance may be asked to provide:</p>
+      <ul>
+        <li>The date and time of purchase</li>
+        <li>Machine location</li>
+        <li>Payment amount</li>
+        <li>Payment method</li>
+        <li>Description of the issue</li>
+        <li>Proof of purchase, where available</li>
+      </ul>
+      <p>Refund requests will be reviewed using available transaction records and machine data. A refund is not generally available simply because a customer changed their mind, did not like the scent, or no longer wanted the product, unless otherwise required by law.</p>
+
+      <h3>6. Limitation of Liability</h3>
+      <p>To the maximum extent permitted by law, the Operator is not liable for any indirect, incidental, special, or consequential loss arising from the use of the vending machine or the fragrance product.</p>
+      <p>Where liability cannot be excluded, the Operator's liability is limited to the remedies available under the Australian Consumer Law or other applicable law.</p>
+      <p>Nothing in these Terms &amp; Conditions excludes, restricts, or modifies any rights or remedies the customer may have under the Australian Consumer Law or any other applicable law.</p>
+
+      <h3>7. Machine Misuse</h3>
+      <p>Customers must not damage, tamper with, interfere with, or attempt to access the machine's internal components or misuse the spray mechanisms. Any deliberate damage, tampering, or unlawful interference may result in the customer being liable for repair costs or other loss suffered by the Operator.</p>
+
+      <h3>8. Privacy</h3>
+      <p>If a customer submits a refund request or contacts the Operator, the Operator may collect personal information for the purpose of:</p>
+      <ul>
+        <li>Investigating the issue</li>
+        <li>Responding to the request</li>
+        <li>Processing a refund or other remedy</li>
+        <li>Maintaining service records</li>
+      </ul>
+      <p>The Operator will handle such information in accordance with its applicable privacy obligations and internal business practices.</p>
+
+      <h3>9. Changes to Terms</h3>
+      <p>The Operator may update or modify these Terms &amp; Conditions from time to time. The current version may be published on the Operator's website or made available through the QR-code landing page.</p>
+
+      <h3>10. Governing Law</h3>
+      <p>These Terms &amp; Conditions are governed by the laws of Victoria, Australia.</p>
+
+      <h3>11. Contact Information</h3>
+      <div class="contact-block">
+        <p><strong>Company Name:</strong> AuraMist</p>
+        <p><strong>ABN:</strong> 20 795 741 237</p>
+        <p><strong>Email:</strong> <a href="mailto:auramist.contact@gmail.com">auramist.contact@gmail.com</a></p>
+      </div>
+    </section>
+
+    <!-- REFUND POLICY -->
+    <section class="legal-section reveal" id="refund">
+      <h2>Refund Policy</h2>
+      <div class="section-line"></div>
+
+      <p>This Refund Policy applies to purchases made through the AuraMist perfume vending machine. Nothing in this Refund Policy excludes, restricts, or modifies any rights a customer may have under the Australian Consumer Law. Customers may be entitled to a refund, replacement, or other remedy if a product or transaction does not meet the consumer guarantees that apply under law.</p>
+
+      <h3>When a refund or other remedy may be available:</h3>
+      <ul>
+        <li>Payment is processed but no spray is dispensed</li>
+        <li>The machine malfunctions</li>
+        <li>There is a payment terminal or transaction error</li>
+        <li>The product is faulty or does not meet applicable consumer guarantees</li>
+        <li>Another issue arises that gives the customer rights under the Australian Consumer Law</li>
+      </ul>
+
+      <h3>When a refund is generally not available:</h3>
+      <ul>
+        <li>The customer changed their mind</li>
+        <li>The customer simply did not like the fragrance selected</li>
+        <li>The customer no longer wants the product after purchase</li>
+        <li>The issue was caused by misuse of the machine or by failure to follow the Terms &amp; Conditions, safety instructions, or Usage Instructions</li>
+        <li>The law does not otherwise require a refund or other remedy</li>
+      </ul>
+
+      <h3>How refund requests are assessed:</h3>
+      <p>Refund requests are reviewed using available transaction records, machine data, payment information, and any information provided by the customer. Where appropriate, the Operator may offer a refund, replacement, or another remedy consistent with the Australian Consumer Law. Proof of purchase is helpful, but a customer may still provide another form of proof of transaction where a receipt is not available.</p>
+    </section>
+
+    <!-- REFUND INSTRUCTIONS -->
+    <section class="legal-section reveal" id="instructions">
+      <h2>Refund Instructions</h2>
+      <div class="section-line"></div>
+
+      <p>Customers seeking a refund or assistance should contact the Operator as soon as reasonably possible after the issue occurs. Refund requests should be sent to: <a href="mailto:auramist.contact@gmail.com">auramist.contact@gmail.com</a></p>
+
+      <h3>Please include the following information:</h3>
+      <ul>
+        <li>Date and approximate time of purchase</li>
+        <li>Machine location</li>
+        <li>Amount charged</li>
+        <li>Payment method used</li>
+        <li>Brief description of the issue</li>
+        <li>Proof of purchase or proof of transaction, where available</li>
+      </ul>
+
+      <h3>Assessment process:</h3>
+      <p>The Operator will review the request against transaction records and available machine information. If the request is approved, the refund will generally be returned to the original payment method, where possible. If further information is required, the Operator may contact the customer using the details provided.</p>
+    </section>
+
+    <!-- USAGE INSTRUCTIONS -->
+    <section class="legal-section reveal" id="usage">
+      <h2>Usage Instructions</h2>
+      <div class="section-line"></div>
+
+      <p>This perfume vending machine dispenses a small amount of fragrance for external use only. Customers must follow all instructions and warnings displayed on the machine and set out on this page.</p>
+
+      <h3>How to use the machine:</h3>
+      <ol>
+        <li>Select your preferred fragrance</li>
+        <li>Complete payment using the available payment method</li>
+        <li>Wait until the button starts blinking</li>
+        <li>Position your wrist, neck area, or clothing a short distance from the spray outlet</li>
+        <li>Press the blinking button to dispense the fragrance</li>
+        <li>Use only the amount dispensed by the machine</li>
+      </ol>
+
+      <h3>Important safety instructions:</h3>
+      <ul>
+        <li>For external use only</li>
+        <li>Do not spray into the eyes</li>
+        <li>Do not spray directly into the face</li>
+        <li>Do not ingest the product</li>
+        <li>Do not place any part of the body directly against the spray outlet</li>
+        <li>Do not tamper with, hit, shake, or misuse the machine</li>
+        <li>Children should only use the machine with appropriate supervision</li>
+        <li>Customers with known fragrance allergies, sensitivities, or skin conditions should not use the machine</li>
+      </ul>
+
+      <h3>If accidental contact occurs:</h3>
+      <p>If fragrance gets into the eyes, rinse cautiously with clean water immediately. If irritation continues or you feel unwell, seek medical advice promptly.</p>
+
+      <h3>If there is a machine or payment issue:</h3>
+      <p>If payment is processed but no spray is dispensed, or if there is another machine or payment error, please follow the <a href="#instructions">Refund Instructions</a> on this page.</p>
+    </section>
+
+    <div class="back-top">
+      <a href="#terms">Back to top</a>
+    </div>
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <div class="footer-logo">
+      <img src="assets/logo-primary.png" alt="AuraMist">
+    </div>
+    <p class="footer-abn">ABN: 20 795 741 237</p>
+    <p class="footer-email"><a href="mailto:auramist.contact@gmail.com">auramist.contact@gmail.com</a></p>
+    <div class="footer-links">
+      <a href="#terms">Terms &amp; Conditions</a>
+      <a href="#refund">Refund Policy</a>
+      <a href="#usage">Usage Instructions</a>
+    </div>
+    <p class="footer-note">Use of this machine is subject to our Terms &amp; Conditions, Refund Policy, and Usage Instructions. Scan here to read.</p>
+    <div class="footer-divider"></div>
+    <p class="footer-copy">&copy; 2025 AuraMist. All rights reserved.</p>
+  </footer>
+
+  <script>
+    /* ── Scroll reveal ── */
+    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReduced) {
+      var observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(function(el) {
+        observer.observe(el);
+      });
+    } else {
+      document.querySelectorAll('.reveal').forEach(function(el) {
+        el.classList.add('visible');
+      });
+    }
+
+    /* ── Active tab tracking ── */
+    var tabs = document.querySelectorAll('.tab-link');
+    var sections = document.querySelectorAll('.legal-section');
+    var tabObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var id = entry.target.id;
+          tabs.forEach(function(tab) {
+            tab.classList.toggle('active', tab.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '-180px 0px -60% 0px' });
+    sections.forEach(function(s) { tabObserver.observe(s); });
+  </script>
+</body>
+</html>
