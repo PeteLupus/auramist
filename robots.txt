@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://auramist.au/sitemap.xml
